@@ -11,3 +11,4 @@ user_rating_mean,float64,Average rating given by users for each movie,ratings,Ca
 user_rating_count,float64,Number of user ratings received by each movie,ratings,Calculated by counting ratings for each movie,
 rating_target_eligible,bool,Shows whether a movie has enough ratings to be included in the analysis,ratings,Created using the number of ratings for each movie,
 high_user_rating,Int64,Shows whether a movie has a high average user rating,ratings,Created using the average user rating for eligible movies,Movies without enough ratings do not receive a classification
+original_language,str,Original language of the movie,movies,Original language code from dataset,Encoded as a categorical feature for modeling
