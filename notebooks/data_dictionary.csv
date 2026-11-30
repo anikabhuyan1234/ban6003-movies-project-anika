@@ -11,4 +11,23 @@ user_rating_mean,float64,Average rating given by users for each movie,ratings,Ca
 user_rating_count,float64,Number of user ratings received by each movie,ratings,Calculated by counting ratings for each movie,
 rating_target_eligible,bool,Shows whether a movie has enough ratings to be included in the analysis,ratings,Created using the number of ratings for each movie,
 high_user_rating,Int64,Shows whether a movie has a high average user rating,ratings,Created using the average user rating for eligible movies,Movies without enough ratings do not receive a classification
-original_language,str,Original language of the movie,movies,Original language code from dataset,Encoded as a categorical feature for modeling
+original_language,str,Original language of the movie,movies,Original language code,Encoded as a categorical feature
+tmdbId,int64,TMDB movie identifier,movies,Original identifier,Used for joining movie tables
+imdb_id,str,IMDb movie identifier,movies,Original identifier,External movie reference
+original_title,str,Original title of the movie,movies,Original value,
+release_date,str,Movie release date,movies,Original date value,Used to derive release year
+vote_average,float64,Average movie vote score,movies,Original value,Potential target leakage
+vote_count,float64,Number of movie votes,movies,Original value,Potential leakage concern
+genres,str,Movie genre information,movies,Original genre data,
+production_companies,str,Movie production companies,movies,Original value,
+production_countries,str,Movie production countries,movies,Original value,
+adult,bool,Adult content indicator,movies,Original value,
+status,str,Movie release status,movies,Original value,
+genres_list,str,List of movie genres,movies,Derived from genre information,
+user_rating_std,float64,Standard deviation of user ratings,ratings,Aggregated by movie,Potential target leakage
+first_rating_date,datetime64[us],Earliest user rating date,ratings,Minimum rating timestamp,
+last_rating_date,datetime64[us],Latest user rating date,ratings,Maximum rating timestamp,
+director,str,Movie director,credits,Joined using tmdbId,May contain missing values
+top_cast,str,Main cast members,credits,Joined using tmdbId,May contain missing values
+keywords_list,str,Keywords associated with the movie,keywords,Derived from keyword information,May contain missing values
+has_revenue,Int64,Indicator of reported movie revenue,movies,Derived from revenue,Zero revenue may represent missing information
